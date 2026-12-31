@@ -1,0 +1,166 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "password": "Password",
+          "url": "URL",
+          "username": "Username",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_torrents": {
+        "name": "Active torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "all_torrents": {
+        "name": "All torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "alltime_download": {
+        "name": "All-time download"
+      },
+      "alltime_upload": {
+        "name": "All-time upload"
+      },
+      "connection_status": {
+        "name": "Connection status",
+        "state": {
+          "connected": "Connected",
+          "disconnected": "Disconnected",
+          "firewalled": "Firewalled"
+        }
+      },
+      "current_status": {
+        "name": "Status",
+        "state": {
+          "downloading": "Downloading",
+          "idle": "Idle",
+          "seeding": "Seeding",
+          "up_down": "Up/Down"
+        }
+      },
+      "download_speed": {
+        "name": "Download speed"
+      },
+      "download_speed_limit": {
+        "name": "Download speed limit"
+      },
+      "errored_torrents": {
+        "name": "Errored torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "global_ratio": {
+        "name": "Global ratio"
+      },
+      "inactive_torrents": {
+        "name": "Inactive torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "paused_torrents": {
+        "name": "Paused torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "upload_speed": {
+        "name": "Upload speed"
+      },
+      "upload_speed_limit": {
+        "name": "Upload speed limit"
+      }
+    },
+    "switch": {
+      "alternative_speed": {
+        "name": "Alternative speed"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Can't connect to qBittorrent, please check your configuration."
+    },
+    "invalid_device": {
+      "message": "No device with ID {device_id} was found"
+    },
+    "invalid_entry_id": {
+      "message": "No entry with ID {device_id} was found"
+    },
+    "login_error": {
+      "message": "A login error occurred. Please check your username and password."
+    },
+    "no_loaded_entries": {
+      "message": "No qBittorrent instance is loaded."
+    }
+  },
+  "services": {
+    "get_all_torrents": {
+      "description": "Gets a list of current torrents from all instances of qBittorrent",
+      "fields": {
+        "torrent_filter": {
+          "description": "What kind of torrents you want to return, such as All or Active.",
+          "name": "Torrent filter"
+        }
+      },
+      "name": "Get all torrents"
+    },
+    "get_torrents": {
+      "description": "Gets a list of current torrents",
+      "fields": {
+        "device_id": {
+          "description": "Which service to grab the list from",
+          "name": "Device"
+        },
+        "torrent_filter": {
+          "description": "What kind of torrents you want to return, such as All or Active.",
+          "name": "Torrent filter"
+        }
+      },
+      "name": "Get torrents"
+    },
+    "delete_torrent": {
+      "name": "Delete torrent",
+      "description": "Deletes one or more torrents, optionally with their downloaded files.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "qBittorrent instance (optional if you have only one)."
+        },
+        "torrent_hash": {
+          "name": "Torrent hash",
+          "description": "Hash of the torrent(s) to delete."
+        },
+        "delete_files": {
+          "name": "Delete files",
+          "description": "Also delete the downloaded files from disk."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Push notifications",
+        "description": "Notification when a download completes, with buttons to delete the torrent.",
+        "data": {
+          "notify_enabled": "Notify when a download completes",
+          "notify_devices": "Push notification devices (Home Assistant App)",
+          "notify_services": "Other push notification services (Optional / Advanced)",
+          "delete_files_button": "Show \"Delete + files\" button"
+        },
+        "data_description": {
+          "notify_services": "E.g. notify.telegram or just telegram. Buttons work only with the Home Assistant app."
+        }
+      }
+    }
+  }
+}
