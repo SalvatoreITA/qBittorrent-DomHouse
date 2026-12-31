@@ -1,0 +1,55 @@
+get_torrents:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: qbittorrent
+    torrent_filter:
+      required: true
+      example: "all"
+      default: "all"
+      selector:
+        select:
+          options:
+            - "active"
+            - "inactive"
+            - "paused"
+            - "all"
+            - "seeding"
+            - "started"
+            - "errored"
+get_all_torrents:
+  fields:
+    torrent_filter:
+      required: true
+      example: "all"
+      default: "all"
+      selector:
+        select:
+          options:
+            - "active"
+            - "inactive"
+            - "paused"
+            - "all"
+            - "seeding"
+            - "started"
+            - "errored"
+delete_torrent:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: qbittorrent
+    torrent_hash:
+      required: true
+      example: "8c212779b4abde7c6bc608063a0d008b7e40ce32"
+      selector:
+        text:
+          multiple: true
+    delete_files:
+      required: false
+      default: false
+      selector:
+        boolean:

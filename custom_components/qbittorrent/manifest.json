@@ -1,0 +1,22 @@
+{
+  "domain": "qbittorrent",
+  "name": "qBittorrent (DomHouse)",
+  "after_dependencies": [
+    "mobile_app"
+  ],
+  "codeowners": [
+    "@SalvatoreITA"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/SalvatoreITA/qBittorrent-DomHouse",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/SalvatoreITA/qBittorrent-DomHouse/issues",
+  "loggers": [
+    "qbittorrent"
+  ],
+  "requirements": [
+    "qbittorrent-api==2026.5.1"
+  ],
+  "version": "1.0.0"
+}
